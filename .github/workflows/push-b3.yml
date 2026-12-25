@@ -1,0 +1,21 @@
+name: push-b3
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          curl -sL -o /tmp/p1.zip "https://tmpfiles.org/dl/wbAfq0QW5r8v/batch3_p1.zip"
+          curl -sL -o /tmp/p2.zip "https://tmpfiles.org/dl/w3AwqtQPW3b5/batch3_p2.zip"
+          unzip -o -q /tmp/p1.zip -d .
+          unzip -o -q /tmp/p2.zip -d .
+          git rm -q .github/workflows/push-b3.yml
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Batch 3: 2841 personalized dental sites"
+          git push
