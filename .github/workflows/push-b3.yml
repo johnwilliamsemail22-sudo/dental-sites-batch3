@@ -9,8 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: apply
         run: |
-          curl -sL -o /tmp/p1.zip "https://tmpfiles.org/dl/wbAfq0QW5r8v/batch3_p1.zip"
-          curl -sL -o /tmp/p2.zip "https://tmpfiles.org/dl/w3AwqtQPW3b5/batch3_p2.zip"
+          set -e
+          curl -fsSL -o /tmp/p1.zip "https://tmpfiles.org/dl/1798232879.9f0acb01c581e400/wbAfq0QW5r8v/batch3_p1.zip"
+          curl -fsSL -o /tmp/p2.zip "https://tmpfiles.org/dl/1798232884.8c16fb2d91b8a9b5/w3AwqtQPW3b5/batch3_p2.zip"
+          ls -lh /tmp/p1.zip /tmp/p2.zip
           unzip -o -q /tmp/p1.zip -d .
           unzip -o -q /tmp/p2.zip -d .
           git rm -q .github/workflows/push-b3.yml
