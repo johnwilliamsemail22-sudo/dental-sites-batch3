@@ -12,14 +12,7 @@ jobs:
           set -e
           curl -sL --retry 3 -o assets/dentures.jpg "https://tmpfiles.org/dl/1798488563.160185fc759dcae0/w0AyEfckkkug/dentures_s.jpg"
           curl -sL --retry 3 -o assets/implant-white.jpg "https://tmpfiles.org/dl/1798488563.7fb599c0611a9bf9/whAFELcCkP9p/implant_s.jpg"
-          python3 - <<'PY'
-p = "1180_B3-1180_mission-dental-implants/index.html"
-s = open(p).read()
-s = s.replace("title: 'Dental Implants', sub: 'Natural-feeling replacement that lasts', tag: 'Flagship', img: '../assets/implant.jpg'", "title: 'Dental Implants', sub: 'Natural-feeling replacement that lasts', tag: 'Flagship', img: '../assets/implant-white.jpg'")
-s = s.replace("title: 'Dentures', sub: 'Comfortable full or partial replacements', tag: 'Restorative', img: '../assets/implant.jpg'", "title: 'Dentures', sub: 'Comfortable full or partial replacements', tag: 'Restorative', img: '../assets/dentures.jpg'")
-s = s.replace('class="sticky-thumb" src="../assets/implant.jpg"', 'class="sticky-thumb" src="../assets/implant-white.jpg"')
-open(p, 'w').write(s)
-PY
+          python3 -c "import base64;exec(base64.b64decode('cCA9ICIxMTgwX0IzLTExODBfbWlzc2lvbi1kZW50YWwtaW1wbGFudHMvaW5kZXguaHRtbCIKcyA9IG9wZW4ocCkucmVhZCgpCnMgPSBzLnJlcGxhY2UoInRpdGxlOiAnRGVudGFsIEltcGxhbnRzJywgc3ViOiAnTmF0dXJhbC1mZWVsaW5nIHJlcGxhY2VtZW50IHRoYXQgbGFzdHMnLCB0YWc6ICdGbGFnc2hpcCcsIGltZzogJy4uL2Fzc2V0cy9pbXBsYW50LmpwZyciLCAidGl0bGU6ICdEZW50YWwgSW1wbGFudHMnLCBzdWI6ICdOYXR1cmFsLWZlZWxpbmcgcmVwbGFjZW1lbnQgdGhhdCBsYXN0cycsIHRhZzogJ0ZsYWdzaGlwJywgaW1nOiAnLi4vYXNzZXRzL2ltcGxhbnQtd2hpdGUuanBnJyIpCnMgPSBzLnJlcGxhY2UoInRpdGxlOiAnRGVudHVyZXMnLCBzdWI6ICdDb21mb3J0YWJsZSBmdWxsIG9yIHBhcnRpYWwgcmVwbGFjZW1lbnRzJywgdGFnOiAnUmVzdG9yYXRpdmUnLCBpbWc6ICcuLi9hc3NldHMvaW1wbGFudC5qcGcnIiwgInRpdGxlOiAnRGVudHVyZXMnLCBzdWI6ICdDb21mb3J0YWJsZSBmdWxsIG9yIHBhcnRpYWwgcmVwbGFjZW1lbnRzJywgdGFnOiAnUmVzdG9yYXRpdmUnLCBpbWc6ICcuLi9hc3NldHMvZGVudHVyZXMuanBnJyIpCnMgPSBzLnJlcGxhY2UoJ2NsYXNzPSJzdGlja3ktdGh1bWIiIHNyYz0iLi4vYXNzZXRzL2ltcGxhbnQuanBnIicsICdjbGFzcz0ic3RpY2t5LXRodW1iIiBzcmM9Ii4uL2Fzc2V0cy9pbXBsYW50LXdoaXRlLmpwZyInKQpvcGVuKHAsICd3Jykud3JpdGUocykK'))"
           rm -f .github/workflows/fix1180.yml
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
