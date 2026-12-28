@@ -1,0 +1,28 @@
+name: fix1180
+on: push
+permissions:
+  contents: write
+jobs:
+  imp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          set -e
+          curl -sL --retry 3 -o assets/dentures.jpg "https://tmpfiles.org/dl/1798488563.160185fc759dcae0/w0AyEfckkkug/dentures_s.jpg"
+          curl -sL --retry 3 -o assets/implant-white.jpg "https://tmpfiles.org/dl/1798488563.7fb599c0611a9bf9/whAFELcCkP9p/implant_s.jpg"
+          python3 - <<'PY'
+p = "1180_B3-1180_mission-dental-implants/index.html"
+s = open(p).read()
+s = s.replace("title: 'Dental Implants', sub: 'Natural-feeling replacement that lasts', tag: 'Flagship', img: '../assets/implant.jpg'", "title: 'Dental Implants', sub: 'Natural-feeling replacement that lasts', tag: 'Flagship', img: '../assets/implant-white.jpg'")
+s = s.replace("title: 'Dentures', sub: 'Comfortable full or partial replacements', tag: 'Restorative', img: '../assets/implant.jpg'", "title: 'Dentures', sub: 'Comfortable full or partial replacements', tag: 'Restorative', img: '../assets/dentures.jpg'")
+s = s.replace('class="sticky-thumb" src="../assets/implant.jpg"', 'class="sticky-thumb" src="../assets/implant-white.jpg"')
+open(p, 'w').write(s)
+PY
+          rm -f .github/workflows/fix1180.yml
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Fix dentures and implant images on Mission Dental Implants page"
+          git push
